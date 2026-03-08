@@ -1,32 +1,58 @@
 
 /**
- * OOPSBannerApp UC5 – Render OOPS as Banner using Inline Array Initialization
- *
- * This use case extends UC4 by defining and populating the String array
- * directly during declaration using String.join().
- *
- * @author Developer
- * @version 5.0
+ * OOPSBannerApp UC6 – OOPS Banner Application (Use Case 6)
+ * Refactor banner logic into functions
  */
 
 public class OOPSBannerApp {
 
+    // Pattern for letter O
+    public static String[] getOPattern() {
+        return new String[]{
+                " *** ",
+                "*   *",
+                "*   *",
+                "*   *",
+                "*   *",
+                "*   *",
+                " *** "
+        };
+    }
+
+    // Pattern for letter P
+    public static String[] getPPattern() {
+        return new String[]{
+                "**** ",
+                "*   *",
+                "*   *",
+                "**** ",
+                "*    ",
+                "*    ",
+                "*    "
+        };
+    }
+
+    // Pattern for letter S
+    public static String[] getSPattern() {
+        return new String[]{
+                " ****",
+                "*    ",
+                "*    ",
+                " *** ",
+                "    *",
+                "    *",
+                "**** "
+        };
+    }
+
     public static void main(String[] args) {
 
-        String[] lines = {
+        String[] oPattern = getOPattern();
+        String[] pPattern = getPPattern();
+        String[] sPattern = getSPattern();
 
-            String.join(" ", " *** ", " *** ", " ***** ", " ***** "),
-            String.join(" ", "*   *", "*   *", "*     ", "*     "),
-            String.join(" ", "*   *", "*   *", "*     ", "*     "),
-            String.join(" ", "*   *", "*   *", "***** ", " ***  "),
-            String.join(" ", "*   *", "*   *", "*     ", "    * "),
-            String.join(" ", "*   *", "*   *", "*     ", "*   * "),
-            String.join(" ", " *** ", " *** ", "*     ", " ***  ")
-
-        };
-
-        for (String line : lines) {
-            System.out.println(line);
+        for (int i = 0; i < oPattern.length; i++) {
+            System.out.println(oPattern[i] + " " + oPattern[i] + " " + pPattern[i] + " " + sPattern[i]);
         }
     }
 }
